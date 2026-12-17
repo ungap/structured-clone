@@ -169,7 +169,8 @@ const serializer = (strict, json, $, _) => {
  *  like JSON stringify would behave. Symbol and Function will be discarded.
  * @returns {Record[]}
  */
- export const serialize = (value, {json, lossy} = {}) => {
+ export const serialize = (value, options) => {
+  const {json, lossy} = options || {};
   const _ = [];
   return serializer(!(json || lossy), !!json, new Map, _)(value), _;
 };
