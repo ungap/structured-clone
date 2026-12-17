@@ -198,4 +198,10 @@ for (const Class of [Error, EvalError, RangeError, ReferenceError, SyntaxError, 
   assert(deserialize(serialize(-0)), -0, '-0');
 }
 
+// `null` options must behave like no options, exactly like native structuredClone(value, null)
+assert(globalThis.structuredClone(1, null), 1);
+assert(JSON.stringify(serialize({a: 1}, null)), JSON.stringify(serialize({a: 1})), 'null options');
+assert(deserialize(serialize({a: 1}, null)).a, 1);
+assert(structuredClone({a: 1}, null).a, 1);
+
 require('./eval.js');
