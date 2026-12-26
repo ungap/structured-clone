@@ -8,6 +8,13 @@ const assert = (expected, result, message = '') => {
   }
 };
 
+{
+  const {buffer} = new Uint8Array([1, 2, 3, 4]);
+  const view = deserialize(serialize(new DataView(buffer, 1, 2)));
+  assert(view.byteLength, 2, 'DataView keeps its length');
+  assert(view.getUint8(0), 2, 'DataView keeps its bytes');
+}
+
 // @see https://github.com/ungap/structured-clone/issues/4
 const withUndefined = stringify({foo: 'test', bar: undefined, foobar: null});
 assert(withUndefined, '[[2,[[1,2],[3,4],[5,6]]],[0,"foo"],[0,"test"],[0,"bar"],[-1],[0,"foobar"],[0,null]]');

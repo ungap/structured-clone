@@ -87,7 +87,7 @@ const serializer = (strict, json, $, _) => {
         if (type) {
           let spread = value;
           if (type === 'DataView') {
-            spread = new Uint8Array(value.buffer);
+            spread = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
           }
           else if (type === 'ArrayBuffer') {
             spread = new Uint8Array(value);
