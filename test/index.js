@@ -216,3 +216,4 @@ for (const message of ['group', '']) {
 require('./eval.js');
 
 require('./error-cause.js');
+require('./bigint-array.js');

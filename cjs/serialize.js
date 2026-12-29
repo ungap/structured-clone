@@ -90,7 +90,9 @@ const serializer = (strict, json, $, _) => {
           else if (type === 'ArrayBuffer') {
             spread = new Uint8Array(value);
           }
-          return as([type, [...spread]], value);
+          // BigInt64Array and BigUint64Array hold bigint values, which JSON cannot represent:
+          // store them as strings, which the typed array constructors accept
+          return as([type, type.startsWith('Big') ? Array.from(spread, String) : [...spread]], value);
         }
 
         const arr = [];
