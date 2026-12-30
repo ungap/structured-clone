@@ -117,8 +117,9 @@ const serializer = (strict, json, $, _) => {
         const entries = [];
         const index = as([TYPE, entries], value);
         for (const key of keys(value)) {
-          if (strict || !shouldSkip(typeOf(value[key])))
-            entries.push([pair(key), pair(value[key])]);
+          const entry = value[key];
+          if (strict || !shouldSkip(typeOf(entry)))
+            entries.push([pair(key), pair(entry)]);
         }
         return index;
       }
