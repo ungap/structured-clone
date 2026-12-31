@@ -216,3 +216,5 @@ for (const message of ['group', '']) {
 require('./eval.js');
 
 require('./error-cause.js');
+
+require('./getters.js');
