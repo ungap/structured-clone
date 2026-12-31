@@ -213,6 +213,34 @@ for (const message of ['group', '']) {
   assert(deserialize(serialize(-0)), -0, '-0');
 }
 
+// A previously memoized positive zero must not hide a later negative zero.
+for (const roundTrip of [
+  value => deserialize(serialize(value)),
+  value => parse(stringify(value)),
+  value => structuredClone(value, {lossy: false})
+]) {
+  for (const input of [[0, -0], [-0, 0], [0, -0, 0, -0]]) {
+    const output = roundTrip(input);
+    assert(output.length, input.length);
+    input.forEach((value, index) => {
+      assert(output[index], value, `zero sign at index ${index}`);
+    });
+  }
+
+  const shared = {positive: 0, negative: -0};
+  const input = {shared, again: shared, values: new Map([
+    ['positive', 0], ['negative', -0]
+  ])};
+  input.self = input;
+  const output = roundTrip(input);
+  assert(output.shared.positive, 0);
+  assert(output.shared.negative, -0);
+  assert(output.values.get('positive'), 0);
+  assert(output.values.get('negative'), -0);
+  assert(output.again, output.shared);
+  assert(output.self, output);
+}
+
 require('./eval.js');
 
 require('./error-cause.js');
