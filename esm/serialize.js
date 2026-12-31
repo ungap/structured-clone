@@ -56,7 +56,7 @@ const serializer = (strict, json, $, _) => {
   };
 
   const pair = value => {
-    if ($.has(value))
+    if ($.has(value) && (value !== 0 || !is(value, -0)))
       return $.get(value);
 
     let [TYPE, type] = typeOf(value);
