@@ -9,7 +9,7 @@ const { defineProperty } = Object;
 const {hasOwnProperty} = Object.prototype;
 const env = typeof self === 'object' ? self : globalThis;
 
-const guard = (name, init) => {
+const guard = (name, init, isError) => {
   switch (name) {
     case 'Function':
     case 'SharedWorker':
@@ -21,6 +21,9 @@ const guard = (name, init) => {
     case 'AggregateError':
       return new env[name]([], init);
   }
+  // an error named e.g. 'Map' or 'String' is still an error, not that type
+  if (isError && name !== 'Error' && !(env[name].prototype instanceof Error))
+    return new Error(init);
   return new env[name](init);
 };
 
@@ -81,7 +84,7 @@ const deserializer = ($, _) => {
         const {name, message} = value;
         const error = as(
           typeof env[name] === 'function' ?
-            guard(name, message) :
+            guard(name, message, true) :
             new Error(message),
           index
         );

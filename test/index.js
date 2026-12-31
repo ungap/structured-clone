@@ -213,6 +213,15 @@ for (const message of ['group', '']) {
   assert(deserialize(serialize(-0)), -0, '-0');
 }
 
+// an error named like a non-Error global revives as a plain Error
+for (const name of ['Map', 'String', 'Array', 'Date']) {
+  const error = new Error('boom');
+  error.name = name;
+  const revived = deserialize(serialize(error));
+  assert(revived.constructor, Error, name);
+  assert(revived.message, 'boom', name);
+}
+
 require('./eval.js');
 
 require('./error-cause.js');
